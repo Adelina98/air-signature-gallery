@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Signature Gallery</title>
+  <!-- p5 + ml5 (stable ml5 v0.6.0) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/addons/p5.dom.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/addons/p5.sound.min.js"></script>
+  <script src="https://unpkg.com/ml5@0.6.0/dist/ml5.min.js"></script>
+  <style>
+    body {
+      background: black;
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+    h2 {
+      text-align: center;
+      margin-top: 18px;
+      color: white;
+      font-weight: 300;
+    }
+    #top-bar {
+      text-align: center;
+      margin-top: 6px;
+    }
+    #resetBtn {
+      padding: 6px 14px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: white;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #resetBtn:hover {
+      background: rgba(255,255,255,0.25);
+    }
+    #canvas-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    #sig-list {
+      width: 100%;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      padding: 12px 10px;
+      background: rgba(0,0,0,0.65);
+      text-align: center;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow-x: auto;
+    }
+    .drop {
+      animation: dropAnim 0.7s ease-out forwards;
+      position: relative;
+      opacity: 0;
+      display: inline-block;
+      margin-right: 18px;
+      color: #fff;
+    }
+    @keyframes dropAnim {
+      0%   { transform: translateY(-28px); opacity: 0; }
+      100% { transform: translateY(0);      opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h2>Thank you for visiting the gallery. Please leave your signature.</h2>
+  <div id="top-bar">
+    <button id="resetBtn">Reset All Signatures</button>
+  </div>
+  <div id="canvas-container"></div>
+  <div id="sig-list" aria-live="polite"></div>
+  <script src="sketch.js"></script>
+</body>
+</html>
